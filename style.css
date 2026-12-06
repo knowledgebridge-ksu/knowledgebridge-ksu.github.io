@@ -134,8 +134,13 @@ h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 0.5rem; }
 .timeline div { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 10px; padding: 0.9rem; }
 .timeline b { display: block; color: var(--navy); }
 .timeline span { font-size: 0.83rem; color: var(--muted); }
-.stack { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
-.stack span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.85rem; color: var(--navy-2); }
+.stack-title { margin-bottom: 1.2rem; }
+.stack { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.8rem; }
+.tech { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1rem 0.6rem; display: flex; flex-direction: column; align-items: center; gap: 0.55rem; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+.tech:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 42, 67, 0.08); }
+.tech img, .tech .mono { width: 36px; height: 36px; }
+.tech .mono { display: flex; align-items: center; justify-content: center; border-radius: 8px; background: var(--navy-2); color: #fff; font-size: 0.85rem; }
+.tech span { font-size: 0.82rem; color: var(--navy-2); font-weight: 600; line-height: 1.3; }
 
 /* Video */
 .video { max-width: 860px; margin: 2rem auto 0; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--navy); }
@@ -150,6 +155,7 @@ h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 0.5rem; }
 .person h3 { margin-bottom: 0.2rem; }
 .role { font-size: 0.82rem; font-weight: 600; color: var(--blue) !important; margin-bottom: 0.8rem; }
 .person p { font-size: 0.9rem; }
+.open-badge { display: inline-block; margin: 0.2rem 0 0.6rem; padding: 0.2rem 0.7rem; border-radius: 999px; background: #e3f6ea; color: #1e7a45; font-size: 0.75rem; font-weight: 700; }
 .person .links { margin-top: 1rem; display: flex; gap: 1rem; justify-content: center; }
 .person .links a { font-size: 0.85rem; font-weight: 600; text-decoration: none; }
 
