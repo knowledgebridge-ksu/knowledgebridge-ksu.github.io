@@ -103,7 +103,10 @@ h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 0.5rem; }
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; transition: box-shadow 0.2s, transform 0.2s; }
 .card:hover { box-shadow: 0 10px 25px rgba(16, 42, 67, 0.08); transform: translateY(-2px); }
-.card h3 { font-size: 1rem; border-left: 3px solid var(--gold); padding-left: 0.6rem; }
+.card h3 { font-size: 1rem; }
+.card .icon { width: 44px; height: 44px; border-radius: 12px; background: #e8f1fc; color: var(--blue); display: flex; align-items: center; justify-content: center; margin-bottom: 0.9rem; transition: background 0.2s, color 0.2s; }
+.card .icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.card:hover .icon { background: var(--navy); color: var(--gold); }
 .card p { font-size: 0.92rem; }
 
 /* Diagram */
