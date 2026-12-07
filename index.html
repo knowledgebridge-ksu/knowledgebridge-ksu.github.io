@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KnowledgeBridge | IND-07 | KSU AI 7993 Capstone</title>
-  <meta name="description" content="KnowledgeBridge: ask questions about company documents in plain language and get answers that cite their sources. KSU AI 7993 capstone, Fall 2026.">
+  <meta name="description" content="KnowledgeBridge: a self-hosted knowledge assistant that answers from a company's own documents, recordings and tools, with every statement cited. KSU AI 7993 capstone, Fall 2026.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +18,7 @@
         <a href="#engineering">Engineering</a>
         <a href="#team">Team</a>
         <a href="#documents">Documents</a>
-        <a class="nav-gh" href="https://github.com/mjones6875/knowledgebridge-capstone">GitHub</a>
+        <a class="nav-gh" href="https://github.com/Raghava92/KnowledgeBridge">GitHub</a>
       </div>
     </div>
   </nav>
@@ -29,18 +29,17 @@
       <div>
         <p class="eyebrow">AI 7993 Capstone &middot; Fall 2026 &middot; Kennesaw State University</p>
         <h1>Company knowledge, answered in plain language.</h1>
-        <p class="lead">KnowledgeBridge turns a company's documents, recordings, and meetings into something
-          people can simply ask. Every answer cites its source, and when the documents don't cover a
-          question, it says so instead of guessing.</p>
+        <p class="lead">KnowledgeBridge turns a company's documents, recordings, and connected tools into
+          something people can simply ask. Every statement cites its source, every quote is checked, and
+          when the knowledge doesn't cover a question, it says so instead of guessing.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#video">Watch the demo</a>
-          <a class="btn btn-light" href="#documents">Read the final report</a>
-          <a class="btn btn-ghost" href="https://github.com/mjones6875/knowledgebridge-capstone">View the code</a>
+          <a class="btn btn-light" href="docs/IND-07-Blue-KnowledgeBridge-FinalReport.pdf">Read the final report</a>
+          <a class="btn btn-ghost" href="https://github.com/Raghava92/KnowledgeBridge">View the code</a>
         </div>
         <p class="meta">Project IND-07 &middot; Blue &middot; Industry project sponsored by Pravin Khandke</p>
       </div>
 
-      <!-- Real answer from our November 29 test run -->
       <div class="chat" aria-label="Example question and answer">
         <div class="chat-head"><span></span><span></span><span></span><b>Ask AI</b></div>
         <div class="msg user">How many vacation days do I get?</div>
@@ -62,13 +61,13 @@
     </a>
   </header>
 
-  <!-- STATS -->
+  <!-- STATS (from the final report's evaluation and test results) -->
   <section class="stats" id="overview">
     <div class="wrap stats-grid">
-      <div><b>5</b><span>services, one command to run</span></div>
-      <div><b>168</b><span>automated backend tests</span></div>
-      <div><b>~30s</b><span>to download, no build needed</span></div>
-      <div><b>&lt;1&cent;</b><span>per question in AI cost</span></div>
+      <div><b>1,385</b><span>automated tests on every change</span></div>
+      <div><b>47 / 47</b><span>questions found the right source in the top five</span></div>
+      <div><b>9 / 9</b><span>unanswerable questions declined, not guessed</span></div>
+      <div><b>1.0s</b><span>median time to a cited answer</span></div>
     </div>
   </section>
 
@@ -86,10 +85,10 @@
       <div>
         <p class="eyebrow dark">Our approach</p>
         <h2>Search by meaning, answer from sources, admit gaps.</h2>
-        <p>KnowledgeBridge stores each document as searchable chunks, finds the ones closest in
-          meaning to a question, and has an AI model write an answer using only those chunks. The
-          answer links back to its source, so people can check it, and missing knowledge shows up as
-          a gap the team can fill.</p>
+        <p>KnowledgeBridge searches only the passages a person is allowed to read, ranks the best
+          evidence, and has an AI model write an answer from those passages alone. Every quote is
+          checked against its source before it's shown, and missing knowledge is reported as a gap
+          instead of being filled with a guess.</p>
       </div>
     </div>
   </section>
@@ -100,14 +99,14 @@
       <p class="eyebrow dark center">What it does</p>
       <h2 class="center">Features</h2>
       <div class="cards">
-        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>Cited answers</h3><p>Ask in plain language. Every answer names the document it came from.</p></div>
-        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><h3>Search by meaning</h3><p>"Vacation days" finds a policy that only says "paid time off."</p></div>
-        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h3>Honest about gaps</h3><p>When documents don't cover a question, it says so and logs what's missing.</p></div>
-        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div><h3>Audio and video</h3><p>Upload recordings. They're transcribed with timestamps and become searchable.</p></div>
-        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Meeting intelligence</h3><p>Turns a meeting transcript into a summary, decisions, action items, and requirement candidates.</p></div>
-        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Jira integration</h3><p>Search Jira issues in plain language. Meeting analysis also flags when Jira work is needed.</p></div>
-        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><h3>Cost dashboard</h3><p>Tracks tokens and estimated AI cost for every question and analysis.</p></div>
-        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div><h3>Runs anywhere</h3><p>One Docker command starts the whole app on any machine, using prebuilt images.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>Verified citations</h3><p>Every statement links to its passage, and every quote is checked word for word against the source.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h3>Honest about gaps</h3><p>When the knowledge can't answer, it says so and routes the question to an expert.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Permissions before search</h3><p>Each access group has its own search index, so restricted text never reaches the model.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div><h3>Meetings, video, and scans</h3><p>Recordings are transcribed on your own server, and images are read with OCR. Citations open the exact moment.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><h3>Connected tools</h3><p>Plugins for Confluence, Jira, GitHub, Google Drive, Microsoft 365, Slack, REST APIs, and MCP.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h3>Any AI model</h3><p>Cloud providers or local models, switched without code, with automatic fallback when one is down.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Enterprise security</h3><p>Two-factor sign-in, passkeys, single sign-on, encrypted credentials, and a signed audit trail.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><h3>Usage and cost</h3><p>Tokens, response time, and cost for every request, with spending limits per group.</p></div>
       </div>
     </div>
   </section>
@@ -117,48 +116,46 @@
     <div class="wrap">
       <p class="eyebrow dark center">Architecture</p>
       <h2 class="center">How it works</h2>
-      <p class="center narrow">The browser only talks to our backend API. The backend calls the gBrain
-        knowledge engine and the transcription service, and gBrain is the only piece that talks to the
-        AI models. Keys and tokens never reach the browser.</p>
+      <p class="center narrow">KnowledgeBridge runs as four containers on one computer or server. The browser
+        only talks to the backend, and the backend checks access before any search, answer, download, or
+        plugin call. Keys are stored encrypted and never reach the browser.</p>
 
       <figure class="diagram">
-        <svg viewBox="0 0 900 350" role="img" aria-label="Architecture: browser to React frontend to Spring Boot backend, which calls gBrain and the transcription service inside Docker Compose. gBrain uses PostgreSQL with pgvector and calls OpenRouter for AI models.">
+        <svg viewBox="0 0 900 350" role="img" aria-label="Architecture: the browser reaches the web container over HTTPS. Inside Docker Compose, the Spring Boot backend uses GBrain search over MCP and PostgreSQL 18. Outside the server, the backend calls AI models and company tools.">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="#486581"/>
             </marker>
           </defs>
-          <rect x="300" y="20" width="470" height="320" rx="14" class="zone"/>
-          <text x="318" y="44" class="zone-label">Docker Compose</text>
+          <rect x="150" y="20" width="590" height="320" rx="14" class="zone"/>
+          <text x="168" y="44" class="zone-label">Your server &middot; Docker Compose, 4 containers</text>
 
-          <g class="box"><rect x="10" y="150" width="110" height="60" rx="10"/><text x="65" y="185">Browser</text></g>
-          <g class="box"><rect x="150" y="150" width="120" height="60" rx="10"/><text x="210" y="178">Frontend</text><text x="210" y="197" class="sub">React</text></g>
-          <g class="box main"><rect x="320" y="150" width="140" height="60" rx="10"/><text x="390" y="178">Backend API</text><text x="390" y="197" class="sub">Spring Boot, Java 21</text></g>
-          <g class="box main"><rect x="500" y="60" width="120" height="60" rx="10"/><text x="560" y="88">gBrain</text><text x="560" y="107" class="sub">knowledge engine</text></g>
-          <g class="box"><rect x="500" y="240" width="120" height="60" rx="10"/><text x="560" y="268">Transcription</text><text x="560" y="287" class="sub">Python, Whisper</text></g>
-          <g class="box db"><rect x="640" y="60" width="115" height="60" rx="10"/><text x="697" y="88">PostgreSQL</text><text x="697" y="107" class="sub">+ pgvector</text></g>
-          <g class="box ext"><rect x="790" y="150" width="100" height="60" rx="10"/><text x="840" y="178">OpenRouter</text><text x="840" y="197" class="sub">AI models</text></g>
-          <g class="box db"><rect x="320" y="262" width="140" height="56" rx="10"/><text x="390" y="287">App database</text><text x="390" y="305" class="sub">reserved</text></g>
-          <g class="box ext"><rect x="150" y="262" width="120" height="56" rx="10"/><text x="210" y="287">Atlassian Jira</text><text x="210" y="305" class="sub">MCP</text></g>
+          <g class="box"><rect x="10" y="150" width="110" height="60" rx="10"/><text x="65" y="178">Browser</text><text x="65" y="197" class="sub">or SDK</text></g>
+          <g class="box"><rect x="170" y="150" width="130" height="60" rx="10"/><text x="235" y="178">Web</text><text x="235" y="197" class="sub">Caddy + React 19</text></g>
+          <g class="box main"><rect x="340" y="150" width="150" height="60" rx="10"/><text x="415" y="178">Backend</text><text x="415" y="197" class="sub">Spring Boot 4.2, Java 21</text></g>
+          <g class="box main"><rect x="540" y="50" width="170" height="60" rx="10"/><text x="625" y="78">GBrain</text><text x="625" y="97" class="sub">one index per access group</text></g>
+          <g class="box db"><rect x="540" y="150" width="170" height="50" rx="10"/><text x="625" y="172">PostgreSQL 18</text><text x="625" y="190" class="sub">accounts, settings, audit</text></g>
+          <g class="box"><rect x="340" y="262" width="150" height="56" rx="10"/><text x="415" y="287">Media</text><text x="415" y="305" class="sub">faster-whisper, Tesseract</text></g>
+          <g class="box ext"><rect x="770" y="90" width="120" height="60" rx="10"/><text x="830" y="118">AI models</text><text x="830" y="137" class="sub">cloud or local</text></g>
+          <g class="box ext"><rect x="770" y="215" width="120" height="60" rx="10"/><text x="830" y="243">Company tools</text><text x="830" y="262" class="sub">plugins, MCP</text></g>
 
-          <line x1="120" y1="180" x2="148" y2="180" marker-end="url(#arrow)"/>
-          <line x1="270" y1="180" x2="318" y2="180" marker-end="url(#arrow)"/>
-          <line x1="460" y1="165" x2="498" y2="105" marker-end="url(#arrow)"/>
-          <line x1="460" y1="195" x2="498" y2="255" marker-end="url(#arrow)"/>
-          <line x1="620" y1="90" x2="638" y2="90" marker-end="url(#arrow)"/>
-          <line x1="620" y1="112" x2="788" y2="172" marker-end="url(#arrow)"/>
-          <line x1="390" y1="210" x2="390" y2="260" marker-end="url(#arrow)" class="dashed"/>
-          <line x1="330" y1="210" x2="262" y2="260" marker-end="url(#arrow)"/>
-          <text x="282" y="172" class="tag">REST</text>
-          <text x="440" y="128" class="tag">MCP</text>
+          <line x1="120" y1="180" x2="168" y2="180" marker-end="url(#arrow)"/>
+          <line x1="300" y1="180" x2="338" y2="180" marker-end="url(#arrow)"/>
+          <line x1="490" y1="165" x2="538" y2="95" marker-end="url(#arrow)"/>
+          <line x1="490" y1="178" x2="538" y2="176" marker-end="url(#arrow)"/>
+          <line x1="490" y1="152" x2="768" y2="118" marker-end="url(#arrow)"/>
+          <line x1="490" y1="205" x2="768" y2="240" marker-end="url(#arrow)"/>
+          <line x1="415" y1="210" x2="415" y2="260" marker-end="url(#arrow)" class="dashed"/>
+          <text x="124" y="172" class="tag">HTTPS</text>
+          <text x="474" y="120" class="tag">MCP</text>
         </svg>
       </figure>
 
       <ol class="steps">
-        <li><b>Ask.</b> A question goes from the app to the backend API.</li>
-        <li><b>Retrieve.</b> gBrain turns it into a vector and finds the closest document chunks, by meaning and by keywords.</li>
-        <li><b>Answer.</b> The AI model writes an answer using only those chunks, with citations.</li>
-        <li><b>Track.</b> The backend records tokens and cost, then returns the answer and any gaps.</li>
+        <li><b>Ask.</b> A follow-up is rewritten into a standalone question, and a cached answer is reused only if the person can read every source it cites.</li>
+        <li><b>Search.</b> Hybrid keyword and meaning search runs across the person's own access groups only.</li>
+        <li><b>Answer.</b> The best passages are re-ranked, and the AI model writes only from them, with a citation for each claim.</li>
+        <li><b>Verify.</b> Every citation is checked against the source text, and tokens, time, and cost are recorded.</li>
       </ol>
     </div>
   </section>
@@ -170,50 +167,66 @@
       <h2 class="center">Engineering and delivery</h2>
       <div class="two-col">
         <div>
-          <h3>Automated testing on every change</h3>
-          <p>GitHub Actions runs three checks on every push and pull request, and changes are merged
-            once they pass.</p>
+          <h3>Development repository</h3>
+          <p>The team built and tested the project in a shared repository with feature branches, pull
+            requests, and tracked issues: 82 commits, 28 pull requests, 25 issues, and more than 90 CI
+            runs.</p>
           <ul class="checks">
-            <li><b>Backend:</b> builds the Java API and runs 168 tests</li>
-            <li><b>Frontend:</b> production build of the React app</li>
-            <li><b>Full stack:</b> starts every container on a clean machine, then ingests and finds a
-              document, transcribes a real spoken audio clip, and runs a backup and restore</li>
+            <li><b>CI on every push:</b> backend tests, a frontend build, and a full-stack check that
+              starts every container, ingests a document, transcribes real audio, and runs a backup and
+              restore</li>
+            <li><b>Images:</b> every merge to main published ready-to-run images to GitHub's container
+              registry, and Dependabot opened weekly update pull requests</li>
+            <li><b>Cloud to local:</b> early testing on an AWS server surfaced disk, memory, and
+              line-ending problems; when the sponsor confirmed a local deployment, testing moved to CI
+              and the server was removed</li>
           </ul>
+          <p><a href="https://github.com/mjones6875/knowledgebridge-capstone">View the development history &rarr;</a></p>
         </div>
         <div>
-          <h3>Ready-made releases</h3>
-          <p>Every merge publishes the app's images to GitHub's container registry, so anyone can run
-            it with <code>docker compose pull</code> and <code>docker compose up</code>. Dependabot
-            opens weekly update pull requests, and CI tests each one.</p>
-          <h3>From cloud server to local</h3>
-          <p>We first tested on an AWS server, which surfaced real disk, memory, and line-ending
-            problems early. When the sponsor confirmed the app should run locally, testing moved to CI
-            and the server was shut down and fully removed.</p>
+          <h3>Final release, v1.0</h3>
+          <p>The finished product was consolidated into its own repository for submission, with one
+            start script per platform and automated checks on every push.</p>
+          <ul class="checks">
+            <li><b>ci:</b> backend tests against PostgreSQL; frontend type check, lint, tests, and build;
+              browser and accessibility tests; both SDKs; all four containers built and started</li>
+            <li><b>security:</b> secret scanning of the full history, vulnerable dependency checks, and
+              dependency review on pull requests</li>
+            <li><b>release:</b> container images published with signed build provenance</li>
+          </ul>
+          <p><a href="https://github.com/Raghava92/KnowledgeBridge">View the final release &rarr;</a></p>
         </div>
       </div>
 
       <div class="timeline">
         <div><b>Plan</b><span>Requirements, design, project plan</span></div>
-        <div><b>Build</b><span>Backend, gBrain, frontend</span></div>
-        <div><b>Prototype</b><span>Working demo with sponsor review</span></div>
+        <div><b>Prototype</b><span>Ingest, search, cited answers, gaps</span></div>
         <div><b>Automate</b><span>CI/CD, images, dependency updates</span></div>
-        <div><b>Extend</b><span>Media, meeting intelligence, Jira</span></div>
-        <div><b>Deliver</b><span>Release, docs, handoff</span></div>
+        <div><b>Secure and extend</b><span>Access groups, plugins, models, media</span></div>
+        <div><b>Evaluate</b><span>Labelled questions, leaks, faithfulness</span></div>
+        <div><b>Deliver</b><span>v1.0 release, docs, handoff</span></div>
       </div>
 
       <h3 class="center stack-title">Technologies</h3>
       <div class="stack">
-        <div class="tech"><img src="img/tech/react.svg" alt=""><span>React</span></div>
+        <div class="tech"><img src="img/tech/react.svg" alt=""><span>React 19</span></div>
+        <div class="tech"><img src="img/tech/typescript.svg" alt=""><span>TypeScript</span></div>
+        <div class="tech"><img src="img/tech/vite.svg" alt=""><span>Vite</span></div>
         <div class="tech"><img src="img/tech/openjdk.svg" alt=""><span>Java 21</span></div>
-        <div class="tech"><img src="img/tech/springboot.svg" alt=""><span>Spring Boot</span></div>
+        <div class="tech"><img src="img/tech/springboot.svg" alt=""><span>Spring Boot 4.2</span></div>
+        <div class="tech"><img src="img/tech/postgresql.svg" alt=""><span>PostgreSQL 18</span></div>
+        <div class="tech"><img src="img/tech/flyway.svg" alt=""><span>Flyway</span></div>
+        <div class="tech"><b class="mono">gB</b><span>GBrain</span></div>
         <div class="tech"><img src="img/tech/modelcontextprotocol.svg" alt=""><span>Model Context Protocol</span></div>
-        <div class="tech"><b class="mono">gB</b><span>gBrain</span></div>
-        <div class="tech"><img src="img/tech/postgresql.svg" alt=""><span>PostgreSQL + pgvector</span></div>
-        <div class="tech"><img src="img/tech/python.svg" alt=""><span>Python</span></div>
-        <div class="tech"><img src="img/tech/fastapi.svg" alt=""><span>FastAPI</span></div>
         <div class="tech"><b class="mono">fw</b><span>faster-whisper</span></div>
+        <div class="tech"><b class="mono">Tx</b><span>Tesseract OCR</span></div>
+        <div class="tech"><img src="img/tech/python.svg" alt=""><span>Python</span></div>
+        <div class="tech"><img src="img/tech/anthropic.svg" alt=""><span>Anthropic</span></div>
+        <div class="tech"><img src="img/tech/googlegemini.svg" alt=""><span>Google Gemini</span></div>
         <div class="tech"><img src="img/tech/openrouter.svg" alt=""><span>OpenRouter</span></div>
-        <div class="tech"><img src="img/tech/claude.svg" alt=""><span>Claude Haiku</span></div>
+        <div class="tech"><img src="img/tech/huggingface.svg" alt=""><span>Hugging Face</span></div>
+        <div class="tech"><img src="img/tech/ollama.svg" alt=""><span>Ollama</span></div>
+        <div class="tech"><img src="img/tech/caddy.svg" alt=""><span>Caddy</span></div>
         <div class="tech"><img src="img/tech/docker.svg" alt=""><span>Docker</span></div>
         <div class="tech"><img src="img/tech/githubactions.svg" alt=""><span>GitHub Actions</span></div>
         <div class="tech"><img src="img/tech/github.svg" alt=""><span>GitHub Packages</span></div>
@@ -244,33 +257,33 @@
         <article class="person">
           <img src="img/praveen.jpg" alt="Praveen Kumar" onerror="this.outerHTML='<div class=initials>PK</div>'">
           <h3>Praveen Kumar</h3>
-          <p class="role">Team Lead &middot; Backend and AI Integration</p>
-          <p>Led the team and built the Spring Boot API, the gBrain integration over MCP, audio and video
-            ingestion, meeting intelligence, and the Jira integration.</p>
-          <!-- Add links when sent: <div class="links"><a href="">LinkedIn</a><a href="">GitHub</a></div> -->
+          <p class="role">Team Lead &middot; Architecture &middot; Search</p>
+          <p>Led the team and the architecture design, and built the GBrain search integration, the API
+            gateway and Jira access, the PostgreSQL layer, and analytics.</p>
+          <div class="links"><a href="https://github.com/mech2soft">GitHub</a></div>
         </article>
         <article class="person">
           <img src="img/mukhesh.jpg" alt="Mukhesh Raghava Katragadda" onerror="this.outerHTML='<div class=initials>MK</div>'">
           <h3>Mukhesh Raghava Katragadda</h3>
-          <p class="role">Frontend &middot; Documentation &middot; Testing</p>
-          <p>Built the React interface for asking questions and adding knowledge, and worked on
-            documentation and testing.</p>
-          <!-- Add links when sent: <div class="links"><a href="">LinkedIn</a><a href="">GitHub</a></div> -->
+          <p class="role">Back End &middot; Front End &middot; Security</p>
+          <p>Built the back end, front end, and UI/UX for the v1.0 release, including two-factor sign-in,
+            passkeys, encryption, AI model fallback, plugins, and the SDKs.</p>
+          <div class="links"><a href="https://github.com/Raghava92">GitHub</a></div>
         </article>
         <article class="person">
           <img src="img/monika.jpg" alt="Monika Juttiga" onerror="this.outerHTML='<div class=initials>MJ</div>'">
           <h3>Monika Juttiga</h3>
-          <p class="role">Frontend &middot; Documentation &middot; Testing</p>
-          <p>Worked on the user interface and led the project documents, including the requirements and
-            project plan, along with testing.</p>
-          <!-- Add links when sent: <div class="links"><a href="">LinkedIn</a><a href="">GitHub</a></div> -->
+          <p class="role">Front End &middot; UI/UX &middot; Media</p>
+          <p>Worked on the front end and UI/UX, video transcription, answer options, and the ingestion,
+            indexing, and citation checks behind every answer.</p>
+          <div class="links"><a href="https://github.com/monika431">GitHub</a></div>
         </article>
         <article class="person">
           <img src="img/marlon.jpg" alt="Marlon Jones" onerror="this.outerHTML='<div class=initials>MJ</div>'">
           <h3>Marlon Jones</h3>
           <p class="role">DevOps &middot; CI/CD &middot; Release Management</p>
           <p>Containerized the stack, built the CI/CD pipeline and image publishing, ran the cloud test
-            environment, and kept releases and documentation on track.</p>
+            environment, and worked on deployment, sign-in, and documentation.</p>
           <div class="links"><a href="https://www.linkedin.com/in/marlon-jones-67763088/">LinkedIn</a><a href="https://github.com/mjones6875">GitHub</a><a href="mailto:mj523w@gmail.com">Email</a></div>
         </article>
       </div>
@@ -284,15 +297,12 @@
       <p class="eyebrow dark center">Deliverables</p>
       <h2 class="center">Project documents</h2>
       <div class="docs">
-        <div class="doc featured pending"><b>Final Report</b><span>Coming soon</span></div>
+        <a class="doc featured" href="docs/IND-07-Blue-KnowledgeBridge-FinalReport.pdf"><b>Final Report</b><span>PDF</span></a>
         <div class="doc featured pending"><b>Presentation Video</b><span>Coming soon</span></div>
-        <a class="doc featured" href="https://github.com/mjones6875/knowledgebridge-capstone"><b>Source Code</b><span>GitHub</span></a>
-        <div class="doc pending"><b>Project Plan</b><span>Coming soon</span></div>
-        <div class="doc pending"><b>Requirements (SRS)</b><span>Coming soon</span></div>
-        <div class="doc pending"><b>Design (SDD)</b><span>Coming soon</span></div>
-        <a class="doc" href="https://github.com/mjones6875/knowledgebridge-capstone/blob/main/docs/architecture/README.md"><b>Architecture Guide</b><span>GitHub</span></a>
-        <a class="doc" href="https://github.com/mjones6875/knowledgebridge-capstone/blob/main/docs/operations/demo-checklist.md"><b>Setup and Demo Guide</b><span>GitHub</span></a>
-        <a class="doc" href="https://github.com/mjones6875/knowledgebridge-capstone/blob/main/docs/operations/release-guide.md"><b>Release Guide</b><span>GitHub</span></a>
+        <a class="doc featured" href="https://github.com/Raghava92/KnowledgeBridge"><b>Source Code, v1.0</b><span>GitHub</span></a>
+        <a class="doc" href="docs/KnowledgeBridge-Setup-Guide.pdf"><b>Setup Guide</b><span>PDF</span></a>
+        <a class="doc" href="docs/KnowledgeBridge-User-Manual.pdf"><b>User Manual</b><span>PDF</span></a>
+        <a class="doc" href="https://github.com/mjones6875/knowledgebridge-capstone"><b>Development Repository</b><span>Commits, PRs, CI</span></a>
       </div>
     </div>
   </section>
@@ -300,7 +310,7 @@
   <footer class="footer">
     <div class="wrap">
       <p><b>KnowledgeBridge</b> &middot; Project IND-07 Blue &middot; AI 7993 Capstone, Fall 2026 &middot; Kennesaw State University</p>
-      <p><a href="https://github.com/mjones6875/knowledgebridge-capstone">github.com/mjones6875/knowledgebridge-capstone</a></p>
+      <p><a href="https://github.com/Raghava92/KnowledgeBridge">Final release</a> &middot; <a href="https://github.com/mjones6875/knowledgebridge-capstone">Development history</a></p>
     </div>
   </footer>
 
